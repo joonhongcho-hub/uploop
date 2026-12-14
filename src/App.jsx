@@ -11,6 +11,7 @@ const dummyEntries = [
     end: "06:50",
     category: "코딩",
     memo: "리액트 복습",
+    editMode: false,
   },
   {
     id: 2,
@@ -19,6 +20,7 @@ const dummyEntries = [
     end: "09:50",
     category: "취업 준비",
     memo: "물류관리 17장 정리",
+    editMode: false,
   },
   {
     id: 3,
@@ -27,6 +29,7 @@ const dummyEntries = [
     end: "22:00",
     category: "독서",
     memo: "소피의 세계 읽기",
+    editMode: false,
   },
   {
     id: 4,
@@ -35,6 +38,7 @@ const dummyEntries = [
     end: "06:30",
     category: "SNS",
     memo: "인스타 주제 정하기",
+    editMode: false,
   },
 ];
 
@@ -54,6 +58,20 @@ function App() {
     setEntries(entries.filter((item) => item.id !== id));
   };
 
+  const onEditMode = (id) => {
+    setEntries(
+      entries.map((item) =>
+        item.id === id ? { ...item, editMode: !item.editMode } : item,
+      ),
+    );
+  };
+
+  const onEdit = (id, entry) => {
+    setEntries(
+      entries.map((item) => (item.id === id ? { ...item, ...entry } : item)),
+    );
+  };
+
   return (
     <>
       <h1>Uploop</h1>
@@ -61,7 +79,12 @@ function App() {
       <p>
         기록 {entries.length}개 · 총 {formatDuration(totalMinutes)}
       </p>
-      <EntryList entries={entries} onDelete={onDelete} />
+      <EntryList
+        entries={entries}
+        onDelete={onDelete}
+        onEditMode={onEditMode}
+        onEdit={onEdit}
+      />
     </>
   );
 }

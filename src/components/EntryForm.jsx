@@ -60,7 +60,15 @@ function EntryForm({ onAdd }) {
         type="submit"
         onClick={(e) => {
           e.preventDefault();
-          onAdd({ id: Date.now(), date, start, end, category, memo });
+          onAdd({
+            id: Date.now(),
+            date,
+            start,
+            end,
+            category,
+            memo,
+            editMode: false,
+          });
         }}
       >
         추가
